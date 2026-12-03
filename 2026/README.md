@@ -55,6 +55,6 @@ cargo test --release -- --nocapture dayXX
 All problems solved! 🎯 (But I might refactor some problems later.)
 
 Progress so far:   
+★☆☆☆☆☆☆☆☆☆☆☆   
 ☆☆☆☆☆☆☆☆☆☆☆☆   
-☆☆☆☆☆☆☆☆☆☆☆☆   
-**0 / 24 stars**
+**1 / 24 stars**
