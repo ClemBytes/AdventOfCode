@@ -52,9 +52,7 @@ cargo test --release -- --nocapture dayXX
 
 ## 🚧 Status
 
-All problems solved! 🎯 (But I might refactor some problems later.)
-
 Progress so far:   
 ★☆☆☆☆☆☆☆☆☆☆☆   
-☆☆☆☆☆☆☆☆☆☆☆☆   
-**1 / 24 stars**
+★☆☆☆☆☆☆☆☆☆☆☆   
+**2 / 24 stars**

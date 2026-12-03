@@ -21,8 +21,8 @@ I use Advent of Code as both a fun challenge and a way to explore different prog
 | [2023](https://github.com/ClemBytes/AdventOfCode/tree/main/2023) | Python (Jupyter)  | 20 ⭐ /  50  | ![](https://progress-bar.xyz/40/)  |
 | [2024](https://github.com/ClemBytes/AdventOfCode/tree/main/2024) | Python (Jupyter)  | 23 ⭐ /  50  | ![](https://progress-bar.xyz/46/)  |
 | [2025](https://github.com/ClemBytes/AdventOfCode/tree/main/2025) | Rust 🦀           | 24 ⭐ /  24  | ![](https://progress-bar.xyz/100/) |
-| [2026](https://github.com/ClemBytes/AdventOfCode/tree/main/2026) | Rust 🦀           |  1 ⭐ /  24  | ![](https://progress-bar.xyz/4/) |
-|                            **TOTAL**                             |                   | 290  ⭐ / 548 | ![](https://progress-bar.xyz/52/)  |
+| [2026](https://github.com/ClemBytes/AdventOfCode/tree/main/2026) | Rust 🦀           |  2 ⭐ /  24  | ![](https://progress-bar.xyz/8/) |
+|                            **TOTAL**                             |                   | 291  ⭐ / 548 | ![](https://progress-bar.xyz/53/)  |
 
 I first discovered **Advent of Code** in 2020, and since then I’ve made it a habit to take part every December.  
 At the time, while working full-time as a teacher, I only had a short amount of time each day — so I usually dropped out after a few puzzles (which clearly shows in the number of stars collected those years).  

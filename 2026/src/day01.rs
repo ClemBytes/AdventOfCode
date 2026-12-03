@@ -26,14 +26,16 @@ fn count_ids(input: &[u32]) -> HashMap<u32, u32> {
     ids_counts
 }
 
-fn get_most_frequent_ids_product(input: &[u32], nb: usize) -> u32 {
+fn get_most_frequent_ids_product(input: &[u32], nb: usize, most_frequent: bool) -> u32 {
     let ids_counts = count_ids(&input);
     let mut ids_counts_list: Vec<(u32, u32)> = vec![];
     for (id, count) in ids_counts.iter() {
         ids_counts_list.push((*count, *id));
     }
     ids_counts_list.sort();
-    ids_counts_list.reverse();
+    if most_frequent {
+        ids_counts_list.reverse();
+    }
     let mut product = 1;
     for i in 0..nb {
         product *= ids_counts_list[i].1;
@@ -43,25 +45,24 @@ fn get_most_frequent_ids_product(input: &[u32], nb: usize) -> u32 {
 
 fn day01_part1(example: &[u32], input: &[u32]) {
     // Exemple tests
-    assert_eq!(get_most_frequent_ids_product(example, 3), 186276);
+    assert_eq!(get_most_frequent_ids_product(example, 3, true), 186276);
     println!("Example OK");
 
     // Solve puzzle
-    let res = get_most_frequent_ids_product(input, 3);
+    let res = get_most_frequent_ids_product(input, 3, true);
     println!("Result part 1: {res}");
     assert_eq!(res, 76923790);
     println!("> DAY01 - part 1: OK!");
 }
 
-fn day01_part2(_example: &[u32], _input: &[u32]) {
-    println!("TODO - part2");
+fn day01_part2(example: &[u32], input: &[u32]) {
     // Exemple tests
-    // assert_eq!(, 0);
-    // println!("Example OK");
+    assert_eq!(get_most_frequent_ids_product(example, 3, false), 193050);
+    println!("Example OK");
 
     // Solve puzzle
-    // let res = 
-    // println!("Result part 2: {res}");
-    // assert_eq!(res, );
-    // println!("> DAY01 - part 2: OK!");
+    let res = get_most_frequent_ids_product(input, 3, false);
+    println!("Result part 2: {res}");
+    assert_eq!(res, 117046800);
+    println!("> DAY01 - part 2: OK!");
 }
