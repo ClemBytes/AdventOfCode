@@ -8,7 +8,7 @@ fn test() {
 
 pub fn run() {
     println!("------- DAY01 -------");
-    let example = fs::read_to_string("inputs/example_day01").expect("Unable to read input!");
+    let example = fs::read_to_string("examples/example_day01").expect("Unable to read input!");
     let example: Vec<u32> = example.lines().map(|i| i.parse().unwrap()).collect();
     let input = fs::read_to_string("inputs/input_day01").expect("Unable to read input!");
     let input: Vec<u32> = input.lines().map(|i| i.parse().unwrap()).collect();
