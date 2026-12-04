@@ -1,5 +1,5 @@
-use std::fs;
 use std::collections::HashMap;
+use std::fs;
 
 #[test]
 fn test() {
@@ -9,7 +9,11 @@ fn test() {
 pub fn run() {
     println!("------- DAY02 -------");
     let input = fs::read_to_string("inputs/input_day02").expect("Unable to read input!");
-    let input = input.strip_suffix("\n").unwrap().chars().collect::<Vec<char>>();
+    let input = input
+        .strip_suffix("\n")
+        .unwrap()
+        .chars()
+        .collect::<Vec<char>>();
     let pattern: Vec<char> = "roygbv".to_string().chars().collect::<Vec<char>>();
 
     day02_part1(&input, &pattern);
@@ -17,7 +21,7 @@ pub fn run() {
 }
 
 fn travel_distance(program: &[char], pattern: &[char]) -> usize {
-    let len_pattern = pattern.len() as usize;
+    let len_pattern = pattern.len();
     let mut pattern_to_pos: HashMap<char, usize> = HashMap::new();
     for (i, e) in pattern.iter().enumerate() {
         pattern_to_pos.insert(*e, i);
@@ -39,7 +43,7 @@ fn travel_distance(program: &[char], pattern: &[char]) -> usize {
 }
 
 fn rearranged_travel_distance(program: &[char], pattern: &[char]) -> usize {
-    let len_pattern = pattern.len() as usize;
+    let len_pattern = pattern.len();
     let mut pos_to_pattern: HashMap<usize, char> = HashMap::new();
     for (i, e) in pattern.iter().enumerate() {
         pos_to_pattern.insert(i, *e);
@@ -55,7 +59,7 @@ fn rearranged_travel_distance(program: &[char], pattern: &[char]) -> usize {
     let mut pos: usize = 0;
     let mut instruction: char = 'r';
 
-    while instructions_counts.len() > 0 {
+    while !instructions_counts.is_empty() {
         if let Some(count) = instructions_counts.get_mut(&instruction) {
             *count -= 1;
             dist += len_pattern;
@@ -113,7 +117,10 @@ fn day02_part2(input: &[char], pattern: &[char]) {
     assert_eq!(rearranged_travel_distance(&example, pattern), 33);
     let example: Vec<char> = "groovyyoyo".to_string().chars().collect::<Vec<char>>();
     assert_eq!(rearranged_travel_distance(&example, pattern), 55);
-    let example: Vec<char> = "roygbvroygbvroygbv".to_string().chars().collect::<Vec<char>>();
+    let example: Vec<char> = "roygbvroygbvroygbv"
+        .to_string()
+        .chars()
+        .collect::<Vec<char>>();
     assert_eq!(rearranged_travel_distance(&example, pattern), 103);
     println!("Example OK");
 

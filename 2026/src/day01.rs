@@ -1,5 +1,5 @@
-use std::fs;
 use std::collections::HashMap;
+use std::fs;
 
 #[test]
 fn test() {
@@ -27,7 +27,7 @@ fn count_ids(input: &[u32]) -> HashMap<u32, u32> {
 }
 
 fn get_most_frequent_ids_product(input: &[u32], nb: usize, most_frequent: bool) -> u32 {
-    let ids_counts = count_ids(&input);
+    let ids_counts = count_ids(input);
     let mut ids_counts_list: Vec<(u32, u32)> = vec![];
     for (id, count) in ids_counts.iter() {
         ids_counts_list.push((*count, *id));
@@ -37,8 +37,8 @@ fn get_most_frequent_ids_product(input: &[u32], nb: usize, most_frequent: bool) 
         ids_counts_list.reverse();
     }
     let mut product = 1;
-    for i in 0..nb {
-        product *= ids_counts_list[i].1;
+    for count_id in ids_counts_list.iter().take(nb) {
+        product *= count_id.1;
     }
     product
 }
