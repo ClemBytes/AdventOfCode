@@ -7,7 +7,7 @@ fn test() {
 
 pub fn run() {
     println!("------- DAYXX -------");
-    let example = fs::read_to_string("inputs/example_dayXX").expect("Unable to read input!");
+    let example = fs::read_to_string("examples/example_dayXX").expect("Unable to read input!");
     let example = parse(&example);
     let input = fs::read_to_string("inputs/input_dayXX").expect("Unable to read input!");
     let input = parse(&input);
