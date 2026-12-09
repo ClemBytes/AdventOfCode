@@ -53,6 +53,6 @@ cargo test --release -- --nocapture dayXX
 ## 🚧 Status
 
 Progress so far:   
-★★☆☆☆☆☆☆☆☆☆☆   
-★★☆☆☆☆☆☆☆☆☆☆   
-**4 / 24 stars**
+★★★☆☆☆☆☆☆☆☆☆   
+★★★☆☆☆☆☆☆☆☆☆   
+**6 / 24 stars**
