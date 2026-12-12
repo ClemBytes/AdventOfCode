@@ -7,13 +7,15 @@ fn test() {
 
 pub fn run() {
     println!("------- DAY04 -------");
-    let example = fs::read_to_string("examples/example_day04").expect("Unable to read input!");
-    let example = parse(&example);
+    let example1 = fs::read_to_string("examples/example_day04-1").expect("Unable to read input!");
+    let example1 = parse(&example1);
+    let example2 = fs::read_to_string("examples/example_day04-2").expect("Unable to read input!");
+    let example2 = parse(&example2);
     let input = fs::read_to_string("inputs/input_day04").expect("Unable to read input!");
     let input = parse(&input);
 
-    day04_part1(&example, &input);
-    day04_part2(&example, &input);
+    day04_part1(&example1, &input);
+    day04_part2(&example2, &input);
 }
 
 #[derive(Debug, PartialEq, Copy, Clone)]
@@ -108,15 +110,21 @@ fn day04_part1(example: &Vec<Vec<Colors>>, input: &Vec<Vec<Colors>>) {
     println!("> DAY04 - part 1: OK!");
 }
 
-fn day04_part2(_example: &Vec<Vec<Colors>>, _input: &Vec<Vec<Colors>>) {
-    println!("TODO - part2");
+fn solve_part2(barcodes: &Vec<Vec<Colors>>) -> usize {
+    let mut concatenated: Vec<Colors> = vec![];
+    for barcode in barcodes {
+        concatenated.extend(barcode);
+    }
+    nb_required_instructions(&concatenated)
+}
+
+fn day04_part2(example: &Vec<Vec<Colors>>, input: &Vec<Vec<Colors>>) {
     // Exemple tests
-    // assert_eq!(, 0);
-    // println!("Example OK");
+    assert_eq!(solve_part2(example), 16);
 
     // Solve puzzle
-    // let res =
-    // println!("Result part 2: {res}");
-    // assert_eq!(res, );
-    // println!("> DAY04 - part 2: OK!");
+    let res = solve_part2(input);
+    println!("Result part 2: {res}");
+    assert_eq!(res, 1919);
+    println!("> DAY04 - part 2: OK!");
 }
