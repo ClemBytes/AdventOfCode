@@ -16,7 +16,7 @@ pub fn run() {
     day04_part2(&example, &input);
 }
 
-#[derive(Debug)]
+#[derive(Debug, PartialEq, Copy, Clone)]
 enum Colors {
     Red,
     Orange,
@@ -49,21 +49,49 @@ fn parse(raw_input: &str) -> Vec<Vec<Colors>> {
     barcodes
 }
 
-fn nb_required_instructions(_barcode: &Vec<Colors>) -> usize {
-    let mut nb = 0;
-    // TODO
+fn nb_required_instructions(barcode: &[Colors]) -> usize {
+    let mut nb = 1;
+    let barcode_len = barcode.len();
+    while nb <= barcode_len {
+        let mut ok = true;
+        for i in 0..nb {
+            let mut pos = i;
+            let mut current = barcode[pos];
+            while current == Colors::Unknown && i < barcode_len {
+                pos += nb;
+                if pos >= barcode_len {
+                    break;
+                }
+                current = barcode[pos];
+            }
+            while pos < barcode_len {
+                pos += nb;
+                if pos >= barcode_len {
+                    break;
+                }
+                if barcode[pos] != Colors::Unknown && barcode[pos] != current {
+                    ok = false;
+                    break;
+                }
+            }
+        }
+        if ok {
+            break;
+        }
+        nb += 1;
+    }
     nb
 }
 
 fn solve_part1(barcodes: &Vec<Vec<Colors>>) -> usize {
     let mut total = 0;
     for barcode in barcodes {
-        total += nb_required_instructions(&barcode);
+        total += nb_required_instructions(barcode);
     }
     total
 }
 
-fn day04_part1(example: &Vec<Vec<Colors>>, _input: &Vec<Vec<Colors>>) {
+fn day04_part1(example: &Vec<Vec<Colors>>, input: &Vec<Vec<Colors>>) {
     // Exemple tests
     assert_eq!(nb_required_instructions(&example[0]), 3);
     assert_eq!(nb_required_instructions(&example[1]), 2);
@@ -72,13 +100,12 @@ fn day04_part1(example: &Vec<Vec<Colors>>, _input: &Vec<Vec<Colors>>) {
     assert_eq!(nb_required_instructions(&example[4]), 1);
     assert_eq!(nb_required_instructions(&example[5]), 1);
     assert_eq!(solve_part1(example), 16);
-    println!("Example OK");
 
     // Solve puzzle
-    // let res = 
-    // println!("Result part 1: {res}");
-    // assert_eq!(res, );
-    // println!("> DAY04 - part 1: OK!");
+    let res = solve_part1(input);
+    println!("Result part 1: {res}");
+    assert_eq!(res, 7973);
+    println!("> DAY04 - part 1: OK!");
 }
 
 fn day04_part2(_example: &Vec<Vec<Colors>>, _input: &Vec<Vec<Colors>>) {
@@ -88,7 +115,7 @@ fn day04_part2(_example: &Vec<Vec<Colors>>, _input: &Vec<Vec<Colors>>) {
     // println!("Example OK");
 
     // Solve puzzle
-    // let res = 
+    // let res =
     // println!("Result part 2: {res}");
     // assert_eq!(res, );
     // println!("> DAY04 - part 2: OK!");
