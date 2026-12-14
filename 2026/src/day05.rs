@@ -20,10 +20,10 @@ pub fn run() {
 
 #[derive(Debug, PartialEq, Copy, Clone)]
 enum Button {
-    Append(u16),
-    Multiply(u16),
-    Divide(u16),
-    Replace(u16, u16),
+    Append(u32),
+    Multiply(u32),
+    Divide(u32),
+    Replace(u32, u32),
     Octal,
     Backspace,
 }
@@ -37,30 +37,30 @@ fn parse(raw_input: &str) -> Vec<Button> {
         button = button.strip_prefix("[").unwrap();
         if button.contains("*") {
             button = button.strip_prefix("*").unwrap();
-            let value: u16 = button.parse().unwrap();
+            let value: u32 = button.parse().unwrap();
             buttons.push(Button::Multiply(value));
         } else if button.contains("/") {
             button = button.strip_prefix("/").unwrap();
-            let value: u16 = button.parse().unwrap();
+            let value: u32 = button.parse().unwrap();
             buttons.push(Button::Divide(value));
         } else if button.contains("->") {
             let (raw_a, raw_b) = button.split_once("->").unwrap();
-            let a: u16 = raw_a.parse().unwrap();
-            let b: u16 = raw_b.parse().unwrap();
+            let a: u32 = raw_a.parse().unwrap();
+            let b: u32 = raw_b.parse().unwrap();
             buttons.push(Button::Replace(a, b));
         } else if button.contains("oct") {
             buttons.push(Button::Octal);
         } else if button.contains("bksp") {
             buttons.push(Button::Backspace);
         } else {
-            let value: u16 = button.parse().unwrap();
+            let value: u32 = button.parse().unwrap();
             buttons.push(Button::Append(value));
         }
     }
     buttons
 }
 
-fn apply(displayed_value: u16, button: Button) -> u16 {
+fn apply(displayed_value: u32, button: Button) -> u32 {
     match button {
         Button::Append(value) => displayed_value * 10 + value,
         Button::Multiply(value) => displayed_value * value,
@@ -70,18 +70,18 @@ fn apply(displayed_value: u16, button: Button) -> u16 {
             let string_a = &a.to_string().to_owned();
             let string_b = &b.to_string().to_owned();
             string_displayed_value = string_displayed_value.replace(string_a, string_b);
-            string_displayed_value.parse::<u16>().unwrap()
+            string_displayed_value.parse::<u32>().unwrap()
         }
         Button::Octal => {
             let string_octal = format!("{displayed_value:o}");
-            string_octal.parse::<u16>().unwrap()
+            string_octal.parse::<u32>().unwrap()
         }
         Button::Backspace => displayed_value / 10,
     }
 }
 
-fn sum_reachable_numbers(buttons: &[Button]) -> u16 {
-    let mut reachable_numbers: HashSet<u16> = HashSet::new();
+fn sum_reachable_numbers(buttons: &[Button]) -> u32 {
+    let mut reachable_numbers: HashSet<u32> = HashSet::new();
     reachable_numbers.insert(0);
     let combinations = buttons.iter().combinations_with_replacement(3);
     for combination in combinations {
@@ -94,6 +94,28 @@ fn sum_reachable_numbers(buttons: &[Button]) -> u16 {
             }
         }
     }
+    reachable_numbers.into_iter().sum()
+}
+
+fn sum_reachable_numbers_no_limit(buttons: &[Button]) -> u32 {
+    let mut reachable_numbers: HashSet<u32> = HashSet::new();
+
+    fn aux(val: u32, reachable: &mut HashSet<u32>, buttons: &[Button]) {
+        reachable.insert(val);
+        for button in buttons {
+            let new_val = apply(val, *button);
+            if new_val > 9999 {
+                continue;
+            }
+            if reachable.contains(&new_val) {
+                continue;
+            }
+            aux(new_val, reachable, buttons);
+        }
+    }
+
+    aux(0, &mut reachable_numbers, buttons);
+
     reachable_numbers.into_iter().sum()
 }
 
@@ -111,26 +133,22 @@ fn day05_part1(example: &[Button], input: &[Button]) {
     assert_eq!(apply(173, Button::Octal), 255);
     assert_eq!(apply(26, Button::Backspace), 2);
     assert_eq!(apply(2, Button::Backspace), 0);
-    println!("Examples APPLY OK");
     assert_eq!(sum_reachable_numbers(example), 4268);
-    println!("Example OK");
 
     // Solve puzzle
     let res = sum_reachable_numbers(input);
     println!("Result part 1: {res}");
-    // assert_eq!(res, );
-    // println!("> DAY05 - part 1: OK!");
+    assert_eq!(res, 22560);
+    println!("> DAY05 - part 1: OK!");
 }
 
-fn day05_part2(_example: &[Button], _input: &[Button]) {
-    println!("TODO - part2");
+fn day05_part2(example: &[Button], input: &[Button]) {
     // Exemple tests
-    // assert_eq!(, 0);
-    // println!("Example OK");
+    assert_eq!(sum_reachable_numbers_no_limit(example), 35332647);
 
     // Solve puzzle
-    // let res =
-    // println!("Result part 2: {res}");
-    // assert_eq!(res, );
-    // println!("> DAY05 - part 2: OK!");
+    let res = sum_reachable_numbers_no_limit(input);
+    println!("Result part 2: {res}");
+    assert_eq!(res, 38494475);
+    println!("> DAY05 - part 2: OK!");
 }
