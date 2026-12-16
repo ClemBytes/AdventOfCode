@@ -55,36 +55,81 @@ fn build_grid(connexions: &HashMap<u32, HashSet<u32>>) -> Vec<Vec<u32>> {
             grid[0][0] = *id;
             used_values.insert(*id);
             let mut it = connected_to.into_iter();
-            let val = it.next().unwrap();
-            grid[0][1] = *val;
-            used_values.insert(*val);
-            let val = it.next().unwrap();
-            grid[1][0] = *val;
-            used_values.insert(*val);
+            grid[0][1] = *it.next().unwrap();
+            grid[1][0] = *it.next().unwrap();
         }
     }
 
     // Fill first line
-    let mut current_id = grid[0][1];
-    for j in 1..size {
-        let connected_to = connexions.get(current_id).unwrap();
+    for j in 1..square_size - 1 {
+        let connected_to = connexions.get(&grid[0][j]).unwrap();
+        let mut it = connected_to.into_iter();
+        loop {
+            let val = it.next().unwrap();
+            if *val == grid[0][j - 1] {
+                continue;
+            }
+            let next_connected_to = connexions.get(val).unwrap();
+            if next_connected_to.len() == 4 {
+                continue;
+            }
+            grid[0][j + 1] = *val;
+            break;
+        }
     }
 
-    println!("{grid:?}");
+    // Fill first column
+    for i in 1..square_size - 1 {
+        let connected_to = connexions.get(&grid[i][0]).unwrap();
+        let mut it = connected_to.into_iter();
+        loop {
+            let val = it.next().unwrap();
+            if *val == grid[i - 1][0] {
+                continue;
+            }
+            let next_connected_to = connexions.get(val).unwrap();
+            if next_connected_to.len() == 4 {
+                continue;
+            }
+            grid[i + 1][0] = *val;
+            break;
+        }
+    }
+
+    // Fill the rest
+    for i in 1..square_size {
+        for j in 1..square_size {
+            let up_val = grid[i - 1][j];
+            let up_connected_to = connexions.get(&up_val).unwrap();
+            let left_val = grid[i][j - 1];
+            let left_connected_to = connexions.get(&left_val).unwrap();
+
+            let mut intersection = up_connected_to.intersection(&left_connected_to);
+            let mut val = intersection.next().unwrap();
+            if *val == grid[i - 1][j - 1] {
+                val = intersection.next().unwrap();
+            }
+            grid[i][j] = *val;
+        }
+    }
+
     grid
 }
 
-fn day06_part1(example: &HashMap<u32, HashSet<u32>>, _input: &HashMap<u32, HashSet<u32>>) {
-    build_grid(example);
+fn get_grid_center(grid: Vec<Vec<u32>>) -> u32 {
+    let center = grid.len() / 2;
+    grid[center][center]
+}
+
+fn day06_part1(example: &HashMap<u32, HashSet<u32>>, input: &HashMap<u32, HashSet<u32>>) {
     // Exemple tests
-    // assert_eq!(, 0);
-    // println!("Example OK");
+    assert_eq!(get_grid_center(build_grid(example)), 6);
 
     // Solve puzzle
-    // let res = 
-    // println!("Result part 1: {res}");
-    // assert_eq!(res, );
-    // println!("> DAY06 - part 1: OK!");
+    let res = get_grid_center(build_grid(input));
+    println!("Result part 1: {res}");
+    assert_eq!(res, 1282);
+    println!("> DAY06 - part 1: OK!");
 }
 
 fn day06_part2(_example: &HashMap<u32, HashSet<u32>>, _input: &HashMap<u32, HashSet<u32>>) {
