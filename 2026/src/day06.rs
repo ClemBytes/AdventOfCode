@@ -121,6 +121,16 @@ fn get_grid_center(grid: Vec<Vec<u32>>) -> u32 {
     grid[center][center]
 }
 
+fn other_possible_coordinates(grid_size: usize, coordinates: (usize, usize)) -> Vec<(usize, usize)> {
+    let (i, j) = coordinates;
+    let mut other_coordinates = vec![];
+
+    // Rotate once indirect
+    other_coordinates.push(());
+
+    other_coordinates
+}
+
 fn day06_part1(example: &HashMap<u32, HashSet<u32>>, input: &HashMap<u32, HashSet<u32>>) {
     // Exemple tests
     assert_eq!(get_grid_center(build_grid(example)), 6);
